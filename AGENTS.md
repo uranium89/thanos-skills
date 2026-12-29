@@ -2,6 +2,18 @@
 
 Instructions for AI coding agents. **Must** means required; **should** means default unless there is a documented reason. Apply each section only where the project has that area.
 
+## Requirements Gathering
+- Understand the problem, the users and the business goal before proposing a solution.
+- Read existing documentation, code and issues first; do not ask what they already answer.
+- Ask specific, prioritized questions; offer options when helpful.
+- Separate functional requirements from non-functional ones (security, performance, accessibility, compliance).
+- Define what is in scope and out of scope.
+- Write testable acceptance criteria, including edge cases and error cases (e.g. Given / When / Then).
+- Replace vague words such as "fast" or "easy" with measurable targets.
+- Must not invent requirements. State assumptions and open questions explicitly.
+- Must get human confirmation of the requirements before implementing anything non-trivial.
+- When requirements change, assess the impact and update the documented requirements.
+
 ## General
 
 ### Follow the project's framework and stack
@@ -23,11 +35,17 @@ Instructions for AI coding agents. **Must** means required; **should** means def
 - Must get human approval for new dependencies, schema changes and destructive commands.
 - A human or separate reviewer agent must review changes before merge.
 
-### Design
-- Choose the simplest design that meets current requirements.
+## Software Architecture & Design
+- Must follow the project's existing architecture; get human approval before changing it.
+- Start from requirements and quality attributes: security, performance, scalability, reliability and maintainability.
+- Choose the simplest architecture that meets them; do not split into distributed services without a clear need.
+- Organize code around business domains, with clear module boundaries and ownership of data.
+- Keep business logic independent of frameworks and external services where the framework's conventions allow.
+- Aim for high cohesion and low coupling; avoid circular dependencies.
 - Should favor composition over inheritance and inject dependencies.
-- Keep each module focused on one responsibility.
-- Record significant design decisions and their trade-offs.
+- Use design patterns only to solve a real problem.
+- Design for failure: timeouts, limited retries and graceful degradation.
+- Compare alternatives for significant decisions, and record the trade-offs in Architecture Decision Records.
 
 ## Backend
 - Separate transport, business logic and data access.
@@ -53,6 +71,16 @@ Instructions for AI coding agents. **Must** means required; **should** means def
 - Allow undo, or confirm before irreversible actions.
 - Write error messages that say what happened and how to fix it.
 
+### Design system
+- Must use the project's existing design system before creating anything new.
+- Use design tokens for color, typography, spacing, radius, shadow and motion; do not hardcode values.
+- Name tokens by purpose (e.g. `color-danger`), not by appearance (e.g. `color-red`).
+- Reuse or extend existing components; get human approval before adding a new one.
+- Each component must define its variants and states: default, hover, focus, active, disabled, loading and error.
+- Components must be accessible and responsive, and support the project's themes.
+- Document each component: purpose, when to use it, properties and examples.
+- Version changes and provide a migration path for breaking ones.
+
 ## Database
 - Model from the domain and access patterns; normalize first, denormalize only with evidence.
 - Enforce integrity with keys, constraints and correct data types.
@@ -77,6 +105,18 @@ Instructions for AI coding agents. **Must** means required; **should** means def
 - Manage infrastructure as code.
 - Deploy gradually, with a tested rollback plan.
 - Monitor errors, latency and security events, with named owners for alerts.
+
+## Documentation
+- Follow the project's existing documentation structure, format and language.
+- Update documentation in the same change as the code it describes.
+- Write for a specific reader: user, developer or operator.
+- The README must cover purpose, setup, usage, testing and how to contribute.
+- Document public APIs: inputs, outputs, errors and examples.
+- Keep runbooks for deployment, rollback and incidents.
+- Code comments should explain why, not repeat what the code does.
+- Must verify that commands and examples work; state which ones were not verified.
+- Must not include secrets or personal data.
+- Keep one source of truth: link instead of duplicating, and remove outdated content.
 
 ## Definition of Done
 - [ ] Acceptance criteria met
